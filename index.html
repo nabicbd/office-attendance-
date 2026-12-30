@@ -85,7 +85,7 @@ async function run(task) {
   document.querySelectorAll('button').forEach(b => b.disabled = true);
   $('msg').textContent = 'Please wait…';
   try { $('msg').textContent = await task(); }
-  catch (e) { $('msg').textContent = 'That did not work. Check location, fingerprint and internet, then try again.'; }
+  catch (e) { $('msg').textContent = 'That did not work. Check location, fingerprint and internet, then try again. [' + e.name + ': ' + e.message + ']'; }
   document.querySelectorAll('button').forEach(b => b.disabled = false);
 }
 
